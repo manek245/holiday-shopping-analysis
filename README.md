@@ -8,16 +8,6 @@ The Online Retail II dataset contains 1,067,371 invoice lines from December 2009
 
 **The retailer’s busiest week ended on Black Friday.** From November 20–26, 2010, it received 686 orders, about 3.8 times the 181 orders placed during December 18–24. Yet Black Friday week had the **lowest average order value** of the eight weeks studied: £440.93, compared with £511.97 in the final week. The data records what customers paid, but it does not identify promotions, so the effect of discounts remains unknown.
 
-## The four weeks before Christmas
-
-| Measure | Oct 30–Nov 26, 2010 | Nov 27–Dec 24, 2010 |
-| --- | ---: | ---: |
-| Paid merchandise orders | 2,484 | 1,868 |
-| Average order value | £524.17 | £504.21 |
-| Median order value | £300.30 | £263.76 |
-| Share of orders under £100 | 12.8% | 18.0% |
-
-Compared with the preceding four weeks, order count fell **24.8%** and average order value fell **3.8%**. Smaller baskets also became more common: by the final four weeks, nearly one in five orders was under £100.
 
 ## What the other years show
 
