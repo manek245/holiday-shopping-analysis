@@ -1,18 +1,23 @@
 # Holiday Shopping Analysis
 
-When did the Christmas shopping rush peak at a UK online gift retailer, and how much did customers spend per order? I used pandas and NumPy to turn individual invoice lines into orders, then used Plotly to compare weekly order counts and basket values.
+Did a UK online gift retailer receive more orders as Christmas approached, and did customers spend more per order? I compared the final four weeks before Christmas 2010 (November 27–December 24) with the preceding four weeks (October 30–November 26). The retailer received fewer orders closer to Christmas, and a typical order was worth less.
 
-The Online Retail II dataset contains 1,067,371 invoice lines from December 2009 to December 2011. Only 2010 covers all eight weeks leading up to Christmas. [Dataset on Kaggle](https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci) · [Original UCI dataset](https://doi.org/10.24432/C5CG6D)
+## Data and methods
 
-## Main finding
+The Online Retail II dataset contains 1,067,371 invoice lines from December 2009 to December 2011. Only 2010 covers the full eight-week comparison. [Kaggle dataset](https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci) · [Original UCI dataset](https://doi.org/10.24432/C5CG6D)
 
-**The retailer’s busiest week ended on Black Friday.** From November 20–26, 2010, it received 686 orders, about 3.8 times the 181 orders placed during December 18–24. Yet Black Friday week had the **lowest average order value** of the eight weeks studied: £440.93, compared with £511.97 in the final week. The data records what customers paid, but it does not identify promotions, so the effect of discounts remains unknown.
+- I checked the dates, missing values and repeated rows, then removed the overlap between the two annual exports. I kept invoices with missing customer IDs because the invoice number still identifies an order.
+- I grouped paid product lines by invoice and summed quantity × unit price to calculate order value in pounds. The totals exclude cancellations, shipping and fees and measure merchandise purchases before later returns.
+- I grouped orders by week, four-week period and order-value range. I also repeated the comparison after removing identical product lines. The average and median order values were lower before Christmas under both approaches.
 
+## Run the notebook
 
-## What the other years show
+Open the project notebook in Google Colab or Jupyter and run the cells from top to bottom. It uses pandas, NumPy and Plotly. KaggleHub downloads version 3 of the CSV if it is missing from the local cache.
 
-In 2009, orders fell from 649 during December 1–7 to 439 during December 15–21. In 2011, the file ends on December 9. Between November 17–23 and December 1–7 that year, orders fell from 708 to 652 while the average basket rose from £465.22 to £521.00.
+## Findings
 
-## How orders were counted
+The retailer received **2,484 orders** in the earlier period and **1,868** in the final four weeks. Fewer orders accounted for most of the fall in merchandise sales. The median order value also fell, from **£300.30 to £263.76**, as orders under £100 became more common.
 
-I counted each invoice with at least one paid merchandise item once and calculated its value by summing quantity × unit price across eligible lines. I removed overlapping invoices from the two annual exports and excluded cancellations, fees and gift vouchers. I kept usable lines with missing customer IDs because the invoice number still identifies the order. The figures measure gross merchandise purchases before later returns.
+The shorter December comparison showed a similar slowdown in 2009. The 2011 records end on December 9, so they only allow a comparison earlier in the season.
+
+**The busiest of the eight weeks ended on Black Friday.** The retailer received 686 orders during November 20–26, nearly four times the 181 recorded during December 18–24. Yet the average order was worth more in that final week. The transactions show when the shopping rush occurred, but the role of discounts remains unclear.
