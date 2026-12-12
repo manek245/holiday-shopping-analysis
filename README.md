@@ -10,6 +10,25 @@ The Online Retail II dataset contains 1,067,371 invoice lines from December 2009
 - I grouped paid product lines by invoice and summed quantity × unit price to calculate order value in pounds. The totals exclude cancellations, shipping and fees and measure merchandise purchases before later returns.
 - I grouped orders by week, four-week period and order-value range. I also repeated the comparison after removing identical product lines. The average and median order values were lower before Christmas under both approaches.
 
+## Engineered features
+
+| Feature | What it measures |
+| --- | --- |
+| `line_value` | Value of one product line on an invoice: quantity × unit price. Three mugs at £2 each contribute £6. |
+| `order_value` | Basket value in pounds: the sum of all retained product lines on one invoice. Each invoice counts as one order. |
+| `week` | Week of the 2010 analysis, numbered 1 to 8 starting on October 30. |
+| `period` | Four-week group used for comparison: *Earlier* (weeks 1–4) or *Pre-Christmas* (weeks 5–8). |
+| `value_band` | Spending range for the whole order: under £100, £100 to under £250, £250 to under £500, or £500 and above. |
+
+For the charts, `week_start` gives the first date of each analysis week. The cross-year comparison uses `year` and `week_label` to match the same seven calendar dates across years.
+
+## Visualizations
+
+1. **Weekly order counts.** Each bar counts invoices for one week. The colors distinguish the two four-week periods and show when ordering was busiest.
+2. **Weekly average and median order values.** Two lines track spending per invoice. In the final week, the average rose while the median continued to fall.
+3. **Share of orders by value band.** Side-by-side bars compare the percentage of orders in each spending range. Percentages are calculated within each period so the two groups can be compared despite their different order counts.
+4. **Holiday orders across years.** Grouped bars compare order counts for November 17–23, December 1–7, and December 15–21. Only December 1–7 is covered in all three years.
+
 ## Run the notebook
 
 Open the project notebook in Google Colab or Jupyter and run the cells from top to bottom. It uses pandas, NumPy and Plotly. KaggleHub downloads version 3 of the CSV if it is missing from the local cache.
